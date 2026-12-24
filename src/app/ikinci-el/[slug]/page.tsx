@@ -9,7 +9,7 @@ import { Paylas } from "@/components/Paylas";
 import { Plakalik } from "@/components/Plakalik";
 import { Sema } from "@/components/Sema";
 import { TeslimatDuvari } from "@/components/TeslimatDuvari";
-import { durumYazisi, type Satir } from "@/data/arac-tipleri";
+import { durumYazisi, fiyatYazisi, type Satir } from "@/data/arac-tipleri";
 import { aracBul, benzerAraclar, tumAraclar } from "@/data/araclar";
 import { isletme, whatsappLinki } from "@/data/isletme";
 import { kirintiSemasi, sayfaMeta } from "@/data/seo";
@@ -53,7 +53,7 @@ export default async function AracSayfasi({ params }: Props) {
   return (
     <main id="icerik" className="ikinciel arac">
       <Sema veri={[kirintiSemasi(kirintilar)]} />
-      {arac.ornek && <p className="ornek-uyari">Bu sayfadaki fiyat, kilometre, hasar, donanım ve teknik bilgiler örnektir. Gerçek bilgi için bizi arayın.</p>}
+      {arac.ornek && <p className="ornek-uyari">Bu sayfadaki kilometre, hasar, donanım ve teknik bilgiler örnektir. Gerçek bilgi için bizi arayın.</p>}
 
       <div className="a-ust">
         {arac.fotolar.length > 0
@@ -62,7 +62,7 @@ export default async function AracSayfasi({ params }: Props) {
         <div className="a-kunye">
           <Kirintilar kirintilar={kirintilar} />
           <h1>{arac.marka} {arac.model} <span>{arac.yil}, {arac.ozet}</span></h1>
-          <p className="fiyat a-fiyat">{arac.fiyat.toLocaleString("tr-TR")} TL</p>
+          <p className="fiyat a-fiyat">{fiyatYazisi(arac.fiyat)}</p>
           <p className={`durum durum-${arac.durum}`}>{durumYazisi[arac.durum]}{arac.ay && `, ${arac.ay} 2026`}</p>
           <dl className="a-kisa">
             {["Kilometre", "Yakıt tipi", "Vites", "Renk"].map((k) => <div key={k}><dt>{k}</dt><dd>{deger(k)}</dd></div>)}
@@ -76,7 +76,7 @@ export default async function AracSayfasi({ params }: Props) {
         </div>
       </div>
 
-      <BolumMenusu dunya="ikinciel" baglantilar={menu} />
+      <BolumMenusu baglantilar={menu} />
 
       <section className="a-bolum" id="ilan" aria-labelledby="ilan-baslik">
         <h2 id="ilan-baslik">İlan bilgileri</h2>

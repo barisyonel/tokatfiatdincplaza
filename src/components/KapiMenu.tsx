@@ -19,6 +19,11 @@ const SERVIS: MenuBaglantisi[] = [
   { ad: "Garanti", href: "/servis#garanti" },
 ];
 
+const KURUMSAL: MenuBaglantisi[] = [
+  { ad: "Hakkımızda", href: "/hakkimizda" },
+  { ad: "İletişim", href: "/iletisim" },
+];
+
 const Liste = ({ baglantilar, sinif }: { baglantilar: MenuBaglantisi[]; sinif: string }) => (
   <ul className={sinif}>{baglantilar.map((b) => <li key={b.href}><Link href={b.href}>{b.ad}</Link></li>)}</ul>
 );
@@ -56,6 +61,7 @@ export const KapiMenu = ({ ref, dunya, hizmetler, markalar }: Props) => {
       <section className="km-kanat km-ikinciel" aria-labelledby="km-ikinciel">
         <h2 id="km-ikinciel"><Link href="/ikinci-el">2. el araçlar</Link></h2>
         <Liste baglantilar={IKINCI_EL} sinif="km-buyuk" />
+        <div><h3>Dinç Plaza</h3><Liste baglantilar={KURUMSAL} sinif="km-kucuk" /></div>
         <p className="km-alt">
           <a href={isletme.instagram.ikinciEl} target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href={isletme.sahibinden} target="_blank" rel="noopener noreferrer">sahibinden mağazası</a>

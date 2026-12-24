@@ -3,25 +3,25 @@
 import Image from "next/image";
 import Link from "next/link";
 import { addTransitionType, startTransition, useState, ViewTransition } from "react";
-import { durumYazisi, type AracKarti } from "@/data/arac-tipleri";
+import { durumYazisi, fiyatYazisi, type AracKarti } from "@/data/arac-tipleri";
 
 const BOS = { durum: "", marka: "", yakit: "", vites: "", fiyat: "", sira: "" };
 type Suzgec = typeof BOS;
 
 const SIRALAMA: Record<string, (a: AracKarti, b: AracKarti) => number> = {
-  ucuz: (a, b) => a.fiyat - b.fiyat,
-  pahali: (a, b) => b.fiyat - a.fiyat,
+  // Fiyatı belli olmayanlar iki sıralamada da sona kalır
+  ucuz: (a, b) => (a.fiyat ?? Infinity) - (b.fiyat ?? Infinity) || 0,
+  pahali: (a, b) => (b.fiyat ?? 0) - (a.fiyat ?? 0),
   km: (a, b) => a.km - b.km,
   yeni: (a, b) => b.yil - a.yil,
 };
-const tl = (n: number) => `${n.toLocaleString("tr-TR")} TL`;
 const benzersiz = (l: string[]) => [...new Set(l)].sort((a, b) => a.localeCompare(b, "tr"));
 
 const suz = (araclar: AracKarti[], s: Suzgec) => {
   const sonuc = araclar.filter((a) =>
     (!s.durum || (s.durum === "teslim") === (a.durum === "teslim-edildi")) &&
     (!s.marka || a.marka === s.marka) && (!s.yakit || a.yakit === s.yakit) &&
-    (!s.vites || a.vites === s.vites) && (!s.fiyat || a.fiyat <= Number(s.fiyat)));
+    (!s.vites || a.vites === s.vites) && (!s.fiyat || (a.fiyat !== null && a.fiyat <= Number(s.fiyat))));
   return s.sira ? sonuc.sort(SIRALAMA[s.sira]) : sonuc;
 };
 
@@ -38,13 +38,14 @@ export const AracListesi = ({ araclar }: { araclar: AracKarti[] }) => {
     });
   };
 
+  const fiyatVar = araclar.some((a) => a.fiyat !== null);
   const alanlar: { ad: keyof Suzgec; etiket: string; bos: string; secenekler: [string, string][] }[] = [
     { ad: "durum", etiket: "Durum", bos: "Hepsi", secenekler: [["elde", "Showroom'da"], ["teslim", "Teslim edildi"]] },
     { ad: "marka", etiket: "Marka", bos: "Hepsi", secenekler: benzersiz(araclar.map((a) => a.marka)).map((x) => [x, x]) },
     { ad: "yakit", etiket: "Yakıt", bos: "Hepsi", secenekler: benzersiz(araclar.map((a) => a.yakit)).map((x) => [x, x]) },
     { ad: "vites", etiket: "Vites", bos: "Hepsi", secenekler: benzersiz(araclar.map((a) => a.vites)).map((x) => [x, x]) },
-    { ad: "fiyat", etiket: "En fazla fiyat", bos: "Sınır yok", secenekler: [1000000, 1250000, 1500000, 2000000].map((n) => [String(n), tl(n)]) },
-    { ad: "sira", etiket: "Sıralama", bos: "Önerilen", secenekler: [["ucuz", "Fiyat, artan"], ["pahali", "Fiyat, azalan"], ["km", "Kilometre, artan"], ["yeni", "Model yılı, yeni"]] },
+    ...(fiyatVar ? [{ ad: "fiyat" as const, etiket: "En fazla fiyat", bos: "Sınır yok", secenekler: [1000000, 1250000, 1500000, 2000000].map((n): [string, string] => [String(n), fiyatYazisi(n)]) }] : []),
+    { ad: "sira", etiket: "Sıralama", bos: "Önerilen", secenekler: [...(fiyatVar ? [["ucuz", "Fiyat, artan"], ["pahali", "Fiyat, azalan"]] as [string, string][] : []), ["km", "Kilometre, artan"], ["yeni", "Model yılı, yeni"]] },
   ];
   const suzuluyor = Object.values(secim).some(Boolean);
 
@@ -91,7 +92,7 @@ export const AracListesi = ({ araclar }: { araclar: AracKarti[] }) => {
                 <span className="kart-bilgi">
                   <span>{a.km.toLocaleString("tr-TR")} km</span><span>{a.yakit}</span><span>{a.vites}</span>
                 </span>
-                <strong className="kart-fiyat">{tl(a.fiyat)}</strong>
+                <strong className="kart-fiyat">{fiyatYazisi(a.fiyat)}</strong>
               </Link>
             </li>
           </ViewTransition>

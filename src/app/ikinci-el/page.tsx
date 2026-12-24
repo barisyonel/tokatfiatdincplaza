@@ -68,7 +68,7 @@ export default async function IkinciEl() {
         </div>
       </section>
 
-      <BolumMenusu dunya="ikinciel" baglantilar={menu} />
+      <BolumMenusu baglantilar={menu} />
 
       <section className="araclar" id="araclar" aria-labelledby="araclar-baslik">
         <div className="araclar-bas">
@@ -78,7 +78,7 @@ export default async function IkinciEl() {
             <a href={isletme.instagram.ikinciEl} target="_blank" rel="noopener noreferrer">Instagram hesabımızda</a>.
           </p>
         </div>
-        {araclar.some((a) => a.ornek) && <p className="ornek-uyari">Fiyat ve kilometreler şimdilik örnektir. Gerçek bilgi için bizi arayın.</p>}
+        {araclar.some((a) => a.ornek) && <p className="ornek-uyari">Kilometreler şimdilik örnektir. Gerçek bilgi ve fiyat için bizi arayın.</p>}
         <AracListesi araclar={araclar} />
       </section>
 

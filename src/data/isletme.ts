@@ -15,7 +15,19 @@ export const isletme = {
   harita:
     "https://www.google.com/maps/search/?api=1&query=" +
     encodeURIComponent("Dinç Plaza, Yeniyurt Mahallesi, Çeçenistan Caddesi No:115, Tokat"),
+  haritaGomulu:
+    "https://www.google.com/maps?output=embed&hl=tr&q=" +
+    encodeURIComponent("Dinç Plaza, Yeniyurt Mahallesi, Çeçenistan Caddesi No:115, Tokat"),
 } as const;
+
+/** İşletmeden gelecek bilgiler. Değer yazılınca Hakkımızda, İletişim ve alt bölümde kendiliğinden görünür; null olan görünmez. */
+export const kunye: { ad: string; deger: string | null }[] = [
+  { ad: "Ticari unvan", deger: null },
+  { ad: "Kuruluş yılı", deger: null },
+  { ad: "Çalışma saatleri", deger: null },
+  { ad: "E-posta", deger: null },
+  { ad: "2. el araç ticareti yetki belgesi no", deger: null },
+];
 
 export const whatsappLinki = (mesaj: string) =>
   `https://wa.me/${isletme.whatsapp}?text=${encodeURIComponent(mesaj)}`;

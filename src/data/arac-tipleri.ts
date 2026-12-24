@@ -24,7 +24,8 @@ export type AracKarti = {
   /** Teslim edildiyse ayı */
   ay?: string;
   fotolar: Foto[];
-  fiyat: number;
+  /** Örnek kayıtlarda null gelir: uydurma fiyat hiçbir sayfada gösterilmez. */
+  fiyat: number | null;
   km: number;
   yakit: string;
   /** Otomatik veya Manuel */
@@ -43,6 +44,8 @@ export type Arac = AracKarti & {
   donanim: { baslik: string; ozellikler: { ad: string; var: boolean }[] }[];
   teknik: { baslik: string; satirlar: Satir[] }[];
 };
+
+export const fiyatYazisi = (fiyat: number | null) => (fiyat === null ? "Fiyat için arayın" : `${fiyat.toLocaleString("tr-TR")} TL`);
 
 export const durumYazisi: Record<AracDurumu, string> = {
   satista: "Satışta",

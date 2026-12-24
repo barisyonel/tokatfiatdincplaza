@@ -7,7 +7,7 @@ import { tumHizmetler } from "@/data/servis";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [hizmetler, markalar, araclar] = await Promise.all([tumHizmetler(), tumMarkalar(), tumAraclar()]);
   return [
-    "/", "/servis", "/servis/randevu", "/servis/markalar",
+    "/", "/hakkimizda", "/iletisim", "/servis", "/servis/randevu", "/servis/markalar",
     ...markalar.map((m) => `/servis/markalar/${m.slug}`),
     ...hizmetler.map((h) => `/servis/${h.slug}`),
     "/ikinci-el",

@@ -181,11 +181,15 @@ const araclar: Arac[] = [
   }),
 ];
 
-const kart = ({ slug, marka, model, yil, ozet, durum, ay, fotolar: f, fiyat, km, yakit, vites, ornek }: Arac): AracKarti =>
-  ({ slug, marka, model, yil, ozet, durum, ay, fotolar: f.slice(0, 1), fiyat, km, yakit, vites, ornek });
+/** Örnek kaydın fiyatı uydurmadır; bu dosyadan dışarı çıkmaz. */
+const yayin = (a: Arac): Arac => (a.ornek ? { ...a, fiyat: null } : a);
+const kart = (a: Arac): AracKarti => {
+  const { slug, marka, model, yil, ozet, durum, ay, fotolar: f, fiyat, km, yakit, vites, ornek } = yayin(a);
+  return { slug, marka, model, yil, ozet, durum, ay, fotolar: f.slice(0, 1), fiyat, km, yakit, vites, ornek };
+};
 
-export const tumAraclar = async (): Promise<Arac[]> => araclar;
-export const aracBul = async (slug: string): Promise<Arac | undefined> => araclar.find((a) => a.slug === slug);
+export const tumAraclar = async (): Promise<Arac[]> => araclar.map(yayin);
+export const aracBul = async (slug: string): Promise<Arac | undefined> => araclar.filter((a) => a.slug === slug).map(yayin)[0];
 /** Showroom'dakiler önce, fotoğrafsızlar sonda */
 export const aracKartlari = async (): Promise<AracKarti[]> => {
   const agirlik = (a: Arac) => (a.durum === "teslim-edildi" ? 1 : 0) + (a.fotolar.length ? 0 : 2);
@@ -194,6 +198,7 @@ export const aracKartlari = async (): Promise<AracKarti[]> => {
 export const sonTeslimatlar = async (): Promise<AracKarti[]> => araclar.filter((a) => a.ay).map(kart);
 /** Önce aynı markadan, sonra fiyatı yakın olanlardan üç araç */
 export const benzerAraclar = async (arac: Arac): Promise<AracKarti[]> => {
-  const uzaklik = (a: Arac) => Math.abs(a.fiyat - arac.fiyat) - (a.marka === arac.marka ? 1e9 : 0);
+  const hedef = araclar.find((a) => a.slug === arac.slug);
+  const uzaklik = (a: Arac) => Math.abs((a.fiyat ?? 0) - (hedef?.fiyat ?? 0)) - (a.marka === arac.marka ? 1e9 : 0);
   return araclar.filter((a) => a.slug !== arac.slug && a.fotolar.length > 0).sort((a, b) => uzaklik(a) - uzaklik(b)).slice(0, 3).map(kart);
 };

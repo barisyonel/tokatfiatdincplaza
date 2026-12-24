@@ -1,4 +1,3 @@
-import type { Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AracinYolu } from "@/components/AracinYolu";
@@ -25,8 +24,6 @@ export const metadata = {
   ),
   title: { absolute: "Tokat Oto Servis ve 2. El Araç | Dinç Plaza" },
 };
-
-export const viewport: Viewport = { themeColor: "#ffffff" };
 
 /** Hepsi aynı duvarın önünde çekildiği için yan yana düzgün duran üç araç */
 const ANA_ARACLAR = ["2025-renault-megane", "2026-alfa-romeo-junior", "2020-fiat-egea-hatchback"];

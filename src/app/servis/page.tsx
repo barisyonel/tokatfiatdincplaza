@@ -51,7 +51,7 @@ export default async function Servis() {
         <Image className="pamuk" src={pamuk} alt="Tamamı pamukla kaplı beyaz bir otomobil" preload sizes="(max-width: 900px) 90vw, 50vw" />
       </section>
 
-      <BolumMenusu dunya="servis" baglantilar={menu} />
+      <BolumMenusu baglantilar={menu} />
 
       <section className="s-bolum" id="hizmetler" aria-labelledby="hizmet-baslik">
         <div className="s-bas">

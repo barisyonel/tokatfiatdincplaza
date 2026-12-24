@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { isletme, whatsappLinki } from "@/data/isletme";
+import { isletme, kunye, whatsappLinki } from "@/data/isletme";
 import type { MenuBaglantisi } from "./KapiMenu";
 import { Tabela } from "./Tabela";
 
-/** Alt bölüm: iletişim, bütün sayfalar ve showroom duvarındaki tabela. Servis sayfalarında servis renklerini alır. */
+/** Alt bölüm: iletişim, bütün sayfalar ve showroom duvarındaki tabela. */
 export const Altbilgi = ({ hizmetler, markalar }: { hizmetler: MenuBaglantisi[]; markalar: MenuBaglantisi[] }) => (
   <footer className="ab" id="iletisim">
     <div className="ab-iletisim">
@@ -23,16 +23,6 @@ export const Altbilgi = ({ hizmetler, markalar }: { hizmetler: MenuBaglantisi[];
 
     <nav className="ab-harita" aria-label="Bütün sayfalar">
       <div>
-        <h2><Link href="/ikinci-el">2. el araçlar</Link></h2>
-        <ul>
-          <li><Link href="/ikinci-el#araclar">Araçlar</Link></li>
-          <li><Link href="/ikinci-el#istek">Araç isteği</Link></li>
-          <li><Link href="/ikinci-el#sat">Satış ve takas</Link></li>
-          <li><a href={isletme.sahibinden} target="_blank" rel="noopener noreferrer">sahibinden mağazası</a></li>
-          <li><a href={isletme.instagram.ikinciEl} target="_blank" rel="noopener noreferrer">2. el Instagram</a></li>
-        </ul>
-      </div>
-      <div>
         <h2><Link href="/servis">Eurorepar servis</Link></h2>
         <ul>
           <li><Link href="/servis/randevu">Servis randevusu</Link></li>
@@ -40,6 +30,16 @@ export const Altbilgi = ({ hizmetler, markalar }: { hizmetler: MenuBaglantisi[];
           <li><Link href="/servis#bakim-gunu">Bakım günü</Link></li>
           <li><Link href="/servis/markalar">Markalar ve modeller</Link></li>
           <li><a href={isletme.instagram.servis} target="_blank" rel="noopener noreferrer">Servis Instagram</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><Link href="/ikinci-el">2. el araçlar</Link></h2>
+        <ul>
+          <li><Link href="/ikinci-el#araclar">Araçlar</Link></li>
+          <li><Link href="/ikinci-el#istek">Araç isteği</Link></li>
+          <li><Link href="/ikinci-el#sat">Satış ve takas</Link></li>
+          <li><a href={isletme.sahibinden} target="_blank" rel="noopener noreferrer">sahibinden mağazası</a></li>
+          <li><a href={isletme.instagram.ikinciEl} target="_blank" rel="noopener noreferrer">2. el Instagram</a></li>
         </ul>
       </div>
       <div className="ab-hizmetler">
@@ -53,6 +53,11 @@ export const Altbilgi = ({ hizmetler, markalar }: { hizmetler: MenuBaglantisi[];
     </nav>
 
     <div className="ab-duvar" aria-hidden="true"><div className="ab-tabela"><Tabela /></div></div>
-    <p className="ab-son">© {new Date().getFullYear()} {isletme.ad}, Tokat</p>
+    <div className="ab-son">
+      <p>© {new Date().getFullYear()} {isletme.ad}, Tokat</p>
+      {kunye.filter((k) => k.deger).map((k) => <p key={k.ad}>{k.ad}: {k.deger}</p>)}
+      <p><Link href="/hakkimizda">Hakkımızda</Link></p>
+      <p><Link href="/iletisim">İletişim</Link></p>
+    </div>
   </footer>
 );

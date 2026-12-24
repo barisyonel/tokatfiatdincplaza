@@ -12,29 +12,23 @@ type Dunya = "ana" | "ikinciel" | "servis";
 export const dunyaBul = (yol: string): Dunya =>
   yol.startsWith("/ikinci-el") ? "ikinciel" : yol.startsWith("/servis") ? "servis" : "ana";
 
-const BAGLANTILAR: Record<Dunya, MenuBaglantisi[]> = {
-  ana: [
-    { ad: "Hizmetler", href: "/servis#hizmetler" },
-    { ad: "Markalar", href: "/servis/markalar" },
-    { ad: "Araçlar", href: "/ikinci-el#araclar" },
-    { ad: "Satış ve takas", href: "/ikinci-el#sat" },
-  ],
-  ikinciel: [
-    { ad: "Araçlar", href: "/ikinci-el#araclar" },
-    { ad: "Kontroller", href: "/ikinci-el#kontroller" },
-    { ad: "Satış ve takas", href: "/ikinci-el#sat" },
-  ],
-  servis: [
-    { ad: "Hizmetler", href: "/servis#hizmetler" },
-    { ad: "Markalar", href: "/servis/markalar" },
-    { ad: "Belirti rehberi", href: "/servis#belirti" },
-  ],
-};
+const BAGLANTILAR: MenuBaglantisi[] = [
+  { ad: "Servis", href: "/servis" },
+  { ad: "Markalar", href: "/servis/markalar" },
+  { ad: "2. el araçlar", href: "/ikinci-el" },
+  { ad: "Hakkımızda", href: "/hakkimizda" },
+  { ad: "İletişim", href: "/iletisim" },
+];
 
-/** Üst bar bulunduğu işletmenin görünümünü alır; ortadaki anahtar iki işletme arasında geçirir. */
+/** Bulunulan sayfaya en çok uyan bağlantı: /servis/markalar/fiat için Markalar, /servis/fren için Servis */
+const seciliBul = (yol: string) =>
+  BAGLANTILAR.filter((b) => yol === b.href || yol.startsWith(`${b.href}/`)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
+
+/** Üst bar her sayfada aynıdır. Yalnızca sağdaki düğme bulunulan bölümün asıl işine döner. */
 export const Cati = ({ hizmetler, markalar }: { hizmetler: MenuBaglantisi[]; markalar: MenuBaglantisi[] }) => {
   const yol = usePathname();
   const dunya = dunyaBul(yol);
+  const secili = seciliBul(yol);
   const menu = useRef<HTMLDialogElement>(null);
 
   return (
@@ -42,18 +36,10 @@ export const Cati = ({ hizmetler, markalar }: { hizmetler: MenuBaglantisi[]; mar
       <Link href="/" className="cati-logo" aria-label="DİNÇ PLAZA ana sayfa"><Tabela /></Link>
 
       <nav className="cati-baglantilar" aria-label="Ana menü">
-        {BAGLANTILAR[dunya].map((b) => (
-          <Link key={b.href} href={b.href} aria-current={yol === b.href ? "page" : undefined}>{b.ad}</Link>
+        {BAGLANTILAR.map((b) => (
+          <Link key={b.href} href={b.href} aria-current={yol === b.href ? "page" : secili === b.href ? "true" : undefined}>{b.ad}</Link>
         ))}
       </nav>
-
-      {/* Ana sayfada iki kapı zaten bu seçimi sunuyor */}
-      {dunya !== "ana" && (
-        <nav className="anahtar" aria-label="İşletme seçimi">
-          <Link href="/servis" aria-current={dunya === "servis" ? "true" : undefined}>Servis</Link>
-          <Link href="/ikinci-el" aria-current={dunya === "ikinciel" ? "true" : undefined}>2. el</Link>
-        </nav>
-      )}
 
       <a className="cati-telefon" href={isletme.sabitTelefon.link}>{isletme.sabitTelefon.yazi}</a>
       {dunya === "ikinciel"
