@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { isletme, kunye, whatsappLinki } from "@/data/isletme";
 import type { MenuBaglantisi } from "./KapiMenu";
+import { yasalMetinler, yasalYolu } from "@/data/yasal";
 import { Tabela } from "./Tabela";
 
 /** Alt bölüm: iletişim, bütün sayfalar ve showroom duvarındaki tabela. */
@@ -26,6 +27,8 @@ export const Altbilgi = ({ hizmetler, markalar }: { hizmetler: MenuBaglantisi[];
         <h2><Link href="/servis">Eurorepar servis</Link></h2>
         <ul>
           <li><Link href="/servis/randevu">Servis randevusu</Link></li>
+          <li><Link href="/servis/eurorepar">Eurorepar nedir?</Link></li>
+          <li><Link href="/servis/garanti">Garanti</Link></li>
           <li><Link href="/servis#belirti">Belirti rehberi</Link></li>
           <li><Link href="/servis#bakim-gunu">Bakım günü</Link></li>
           <li><Link href="/servis/markalar">Markalar ve modeller</Link></li>
@@ -33,9 +36,9 @@ export const Altbilgi = ({ hizmetler, markalar }: { hizmetler: MenuBaglantisi[];
         </ul>
       </div>
       <div>
-        <h2><Link href="/ikinci-el">2. el araçlar</Link></h2>
+        <h2><Link href="/ikinci-el">Dinç Plaza</Link></h2>
         <ul>
-          <li><Link href="/ikinci-el#araclar">Araçlar</Link></li>
+          <li><Link href="/ikinci-el#araclar">2. el araçlar</Link></li>
           <li><Link href="/ikinci-el#istek">Araç isteği</Link></li>
           <li><Link href="/ikinci-el#sat">Satış ve takas</Link></li>
           <li><a href={isletme.sahibinden} target="_blank" rel="noopener noreferrer">sahibinden mağazası</a></li>
@@ -43,12 +46,20 @@ export const Altbilgi = ({ hizmetler, markalar }: { hizmetler: MenuBaglantisi[];
         </ul>
       </div>
       <div className="ab-hizmetler">
-        <h2>Servis işlemleri</h2>
+        <h2>Eurorepar hizmetleri</h2>
         <ul>{hizmetler.map((h) => <li key={h.href}><Link href={h.href}>{h.ad}</Link></li>)}</ul>
       </div>
       <div>
         <h2>Tokat&apos;ta marka servisi</h2>
         <ul>{markalar.map((m) => <li key={m.href}><Link href={m.href}>{m.ad} servisi</Link></li>)}</ul>
+      </div>
+      <div>
+        <h2><Link href="/kurumsal">Kurumsal</Link></h2>
+        <ul>
+          <li><Link href="/blog">Blog</Link></li>
+          <li><Link href="/iletisim">İletişim</Link></li>
+          {yasalMetinler.map((m) => <li key={m.slug}><Link href={yasalYolu(m)}>{m.ad}</Link></li>)}
+        </ul>
       </div>
     </nav>
 
@@ -56,8 +67,6 @@ export const Altbilgi = ({ hizmetler, markalar }: { hizmetler: MenuBaglantisi[];
     <div className="ab-son">
       <p>© {new Date().getFullYear()} {isletme.ad}, Tokat</p>
       {kunye.filter((k) => k.deger).map((k) => <p key={k.ad}>{k.ad}: {k.deger}</p>)}
-      <p><Link href="/hakkimizda">Hakkımızda</Link></p>
-      <p><Link href="/iletisim">İletişim</Link></p>
     </div>
   </footer>
 );

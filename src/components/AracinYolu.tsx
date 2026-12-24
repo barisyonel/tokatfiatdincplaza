@@ -13,7 +13,7 @@ const duraklar = [
 export const AracinYolu = () => (
   <section className="yol" aria-labelledby="yol-baslik">
     <div className="yol-foto">
-      <Image src={showroom} alt="Dinç Plaza showroom'unda yan yana duran Fiat araçlar" fill sizes="(max-width: 900px) 100vw, 45vw" />
+      <Image src={showroom} alt="Dinç Plaza showroom'unda yan yana duran Fiat araçlar" fill quality={90} sizes="(max-width: 900px) 100vw, 45vw" />
     </div>
     <div className="yol-yazi">
       <h2 id="yol-baslik">Sattığımız aracın bakımını da biz yaparız</h2>

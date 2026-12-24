@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   // Araç fotoğrafları 90 kalitede verilir, gerisi 75
   images: { qualities: [75, 90] },
   turbopack: { root: import.meta.dirname },
+  redirects: async () => [{ source: "/hakkimizda", destination: "/kurumsal", permanent: true }],
   headers: async () => [{ source: "/(.*)", headers: securityHeaders }],
 };
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PARCALAR } from "@/data/arac-tipleri";
 import { whatsappLinki } from "@/data/isletme";
@@ -135,7 +136,7 @@ export const AracSat = ({ takasSecenekleri }: { takasSecenekleri: TakasSecenegi[
         <p aria-live="polite">{mesaj}</p>
         <p id="sat-hata" role="alert" className="sat-hata">{hata}</p>
         <button type="submit" className="dugme dugme-kirmizi">WhatsApp&apos;ta aç</button>
-        <small>Sohbet açılınca aracın fotoğraflarını da ekleyin. Bu sitede hiçbir bilgi saklanmaz.</small>
+        <small>Sohbet açılınca aracın fotoğraflarını da ekleyin. Bu sitede hiçbir bilgi saklanmaz. <Link href="/kurumsal/kvkk-aydinlatma-metni">Aydınlatma metni</Link></small>
       </div>
     </form>
   );

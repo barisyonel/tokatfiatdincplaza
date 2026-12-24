@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { type CSSProperties, useState } from "react";
 import type { VitrinKontrolu } from "@/data/vitrin-kontrolu";
-import grandland from "@/images/opel-grandland.jpg";
+import renegade from "@/images/jeep-renegade.jpg";
 
 /** Seçilen kontrolde ışık, aracın bakılan yerine kayar. x ve y fotoğraf üzerindeki yüzdelerdir. */
 export const IsikliKontrol = ({ kontroller }: { kontroller: VitrinKontrolu[] }) => {
@@ -12,7 +12,7 @@ export const IsikliKontrol = ({ kontroller }: { kontroller: VitrinKontrolu[] }) 
   return (
     <div className="ik">
       <div className="ik-foto" style={{ "--x": `${x}%`, "--y": `${y}%` } as CSSProperties}>
-        <Image src={grandland} alt="Dinç Plaza showroom'unda açık mavi Opel Grandland" quality={90} placeholder="blur" sizes="(max-width: 900px) 100vw, 58vw" />
+        <Image src={renegade} alt="Dinç Plaza showroom'unda lacivert Jeep Renegade" quality={90} placeholder="blur" sizes="(max-width: 900px) 100vw, 58vw" />
       </div>
       <ul className="ik-liste">
         {kontroller.map((k, i) => (

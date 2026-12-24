@@ -7,7 +7,7 @@ export const HizmetIzgarasi = ({ hizmetler }: { hizmetler: Hizmet[] }) => (
     {hizmetler.map((h) => (
       <li key={h.slug}>
         <Link href={`/servis/${h.slug}`}>
-          <span className="hizmet-foto"><Image src={h.gorsel} alt="" sizes="(max-width: 640px) 45vw, 310px" /></span>
+          <span className="hizmet-foto"><Image src={h.gorsel} alt="" quality={90} sizes="(max-width: 640px) 45vw, (max-width: 1000px) 30vw, 25vw" /></span>
           <strong>{h.ad}</strong>
           <span>{h.kisa}</span>
         </Link>

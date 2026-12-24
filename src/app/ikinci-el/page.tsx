@@ -43,10 +43,10 @@ export default async function IkinciEl() {
 
   return (
     <main id="icerik" className="ikinciel">
-      <Sema veri={[galeriSemasi, kirintiSemasi([{ ad: "Dinç Plaza", yol: "/" }, { ad: "2. el araçlar", yol: "/ikinci-el" }])]} />
+      <Sema veri={[galeriSemasi, kirintiSemasi([{ ad: "Ana sayfa", yol: "/" }, { ad: "Dinç Plaza", yol: "/ikinci-el" }])]} />
       <section className="sahne">
         <div className="sahne-kolon">
-          <h1><span className="h1-konu">Tokat 2. el araç showroom&apos;u</span> Her araç önce bu duvarın önünden geçer.</h1>
+          <h1><span className="h1-konu">Dinç Plaza, Tokat 2. el araç showroom&apos;u</span> Her araç önce bu duvarın önünden geçer.</h1>
           <p>
             Tokat&apos;taki showroom&apos;umuza gelen ikinci el araçları aynı yerde, aynı ışıkta çekiyoruz. Fotoğrafta
             gördüğünüzü kapıda da görürsünüz.
@@ -126,7 +126,7 @@ export default async function IkinciEl() {
           <strong>Aldığınız aracın bakımı da burada</strong>
           <span>Eurorepar servise geçin</span>
         </span>
-        <Image src={pamuk} alt="" sizes="(max-width: 700px) 80vw, 480px" />
+        <Image src={pamuk} alt="" quality={90} sizes="(max-width: 700px) 80vw, 480px" />
       </Link>
     </main>
   );

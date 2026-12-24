@@ -13,16 +13,15 @@ export const dunyaBul = (yol: string): Dunya =>
   yol.startsWith("/ikinci-el") ? "ikinciel" : yol.startsWith("/servis") ? "servis" : "ana";
 
 const BAGLANTILAR: MenuBaglantisi[] = [
-  { ad: "Servis", href: "/servis" },
-  { ad: "Markalar", href: "/servis/markalar" },
-  { ad: "2. el araçlar", href: "/ikinci-el" },
-  { ad: "Hakkımızda", href: "/hakkimizda" },
+  { ad: "Eurorepar", href: "/servis" },
+  { ad: "Dinç Plaza", href: "/ikinci-el" },
+  { ad: "Kurumsal", href: "/kurumsal" },
   { ad: "İletişim", href: "/iletisim" },
 ];
 
-/** Bulunulan sayfaya en çok uyan bağlantı: /servis/markalar/fiat için Markalar, /servis/fren için Servis */
-const seciliBul = (yol: string) =>
-  BAGLANTILAR.filter((b) => yol === b.href || yol.startsWith(`${b.href}/`)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
+/** Bulunulan sayfanın bölümü: /servis altındaki her sayfa için Eurorepar, blog için Kurumsal */
+const seciliBul = (yol: string) => yol.startsWith("/blog") ? "/kurumsal" :
+  BAGLANTILAR.find((b) => yol === b.href || yol.startsWith(`${b.href}/`))?.href;
 
 /** Üst bar her sayfada aynıdır. Yalnızca sağdaki düğme bulunulan bölümün asıl işine döner. */
 export const Cati = ({ hizmetler, markalar }: { hizmetler: MenuBaglantisi[]; markalar: MenuBaglantisi[] }) => {

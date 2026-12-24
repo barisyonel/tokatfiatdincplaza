@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { whatsappLinki } from "@/data/isletme";
 
@@ -63,6 +64,7 @@ export const AracIstegi = () => {
         <h3>Gidecek mesaj</h3>
         <p aria-live="polite">{mesaj}</p>
         <button type="submit" className="dugme dugme-kirmizi">WhatsApp&apos;ta aç</button>
+        <small>Bu sitede hiçbir bilgi saklanmaz. <Link href="/kurumsal/kvkk-aydinlatma-metni">Aydınlatma metni</Link></small>
       </div>
     </form>
   );

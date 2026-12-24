@@ -5,9 +5,6 @@ import renegade from "@/images/jeep-renegade.jpg";
 import bmwOn from "@/images/detay/bmw-on.jpg";
 import bmwCanta from "@/images/detay/bmw-canta.jpg";
 import bmwMotor from "@/images/detay/bmw-motor.jpg";
-import grandlandOn from "@/images/detay/grandland-on.jpg";
-import grandlandJant from "@/images/detay/grandland-jant.jpg";
-import grandlandYan from "@/images/detay/grandland-yan.jpg";
 import renegadeOn from "@/images/detay/renegade-on.jpg";
 import renegadeJant from "@/images/detay/renegade-jant.jpg";
 import renegadeYan from "@/images/detay/renegade-yan.jpg";
@@ -86,7 +83,7 @@ const otomobil = (g: Girdi): Arac => ({
 const araclar: Arac[] = [
   {
     slug: "2024-bmw-r-1300-gs", marka: "BMW", model: "R 1300 GS", yil: 2024, ozet: "Üç çantalı, Chigee ekranlı", durum: "sorunuz",
-    fotolar: fotolar([bmw, "Siyah BMW R 1300 GS motosiklet, Dinç Plaza showroom duvarının önünde"], [bmwOn, "Ön cam, el korumaları ve gidon"], [bmwCanta, "Gümüş kapaklı arka çanta"], [bmwMotor, "Motor koruma demirleri ve arka tekerlek"]),
+    fotolar: fotolar([bmw, "Siyah BMW R 1300 GS motosiklet, Dinç Plaza showroom duvarının önünde"], [bmwOn, "Ön cam, el korumaları ve gidon"], [bmwCanta, "Sele ve gümüş kapaklı arka çanta"], [bmwMotor, "Motor koruma demirleri ve arka tekerlek"]),
     ornek: true, fiyat: 1385000, km: 8400, yakit: "Benzin", vites: "Manuel", tramer: "Hasar kaydı yok",
     aciklama: ["Üç çantası, tur camı ve Chigee ekranıyla uzun yola hazır.", "Bakımları zamanında yapıldı. Koruma demirleri takılı, devrilme izi yok."],
     ilan: satirlar({
@@ -107,14 +104,14 @@ const araclar: Arac[] = [
   },
   otomobil({
     slug: "2025-opel-grandland", marka: "Opel", model: "Grandland", yil: 2025, ozet: "1.2 Hybrid GS", durum: "teslim-edildi",
-    fotolar: fotolar([grandland, "Açık mavi Opel Grandland, Dinç Plaza showroom duvarının önünde"], [grandlandOn, "Yanan ön farlar ve ışıklı Opel logosu"], [grandlandJant, "İki renkli ön jant"], [grandlandYan, "Siyah tavan ve yan camlar"]),
+    fotolar: fotolar([grandland, "Açık mavi Opel Grandland, Dinç Plaza showroom duvarının önünde"]),
     no: 1002, tarih: "2 Aralık 2026", seri: "Grandland", paket: "1.2 Hybrid GS", fiyat: 2195000, km: 11200, yakit: "Hibrit", vites: "Otomatik", kasa: "SUV", cekis: "Önden çekiş", renk: "Açık mavi", garanti: "Var", takas: "Olur",
     hp: 136, cc: 1199, tork: 230, azami: 202, hizlanma: "10,2", tuketim: "5,5", olcu: "4650 x 1905 x 1665", bagaj: 550, agirlik: 1600, depo: 55, lastik: "225/55 R19", seviye: 3,
     boya: {}, tramer: "Hasar kaydı yok", aciklama: ["Tek kullanıcıdan, siyah tavanlı GS donanım.", "Boyasız ve değişensiz. Fabrika garantisi sürüyor."],
   }),
   otomobil({
     slug: "2021-jeep-renegade", marka: "Jeep", model: "Renegade", yil: 2021, ozet: "1.3 T Longitude DCT", durum: "teslim-edildi",
-    fotolar: fotolar([renegade, "Lacivert Jeep Renegade, Dinç Plaza showroom duvarının önünde"], [renegadeOn, "Yedi dilimli ızgara ve ön farlar"], [renegadeJant, "Koyu renk ön jant"], [renegadeYan, "Tavan çıtaları ve yan ayna"]),
+    fotolar: fotolar([renegade, "Lacivert Jeep Renegade, Dinç Plaza showroom duvarının önünde"], [renegadeOn, "Yedi dilimli ızgara ve ön farlar"], [renegadeJant, "Koyu renk jantlar ve yan koruma"], [renegadeYan, "Tavan çıtaları ve yan ayna"]),
     no: 1003, tarih: "28 Kasım 2026", seri: "Renegade", paket: "1.3 T Longitude DCT", fiyat: 1365000, km: 62500, yakit: "Benzin", vites: "Otomatik", kasa: "SUV", cekis: "Önden çekiş", renk: "Lacivert", garanti: "Yok", takas: "Olur",
     hp: 150, cc: 1332, tork: 270, azami: 196, hizlanma: "9,4", tuketim: "6,4", olcu: "4236 x 1805 x 1667", bagaj: 351, agirlik: 1395, depo: 48, lastik: "215/60 R17", seviye: 2,
     boya: { "Ön tampon": "boyali", "Sağ ön çamurluk": "lokal" }, tramer: "12.400 TL", aciklama: ["Bakımları yapılmış, içi temiz Longitude.", "Ön tampon boyalı, sağ ön çamurlukta lokal boya var. Değişen parça yok."],
@@ -128,7 +125,7 @@ const araclar: Arac[] = [
   }),
   otomobil({
     slug: "2025-citroen-c3-aircross", marka: "Citroën", model: "C3 Aircross", yil: 2025, ozet: "1.2 MHEV Max", durum: "teslim-edildi", ay: "Aralık",
-    fotolar: fotolar([c3, "Gri Citroën C3 Aircross, Dinç Plaza'nın Eurorepar tabelalı girişinde"], [c31, "Ön ızgara ve Citroën logosu"], [c32, "Sağ ön far"]),
+    fotolar: fotolar([c3, "Gri Citroën C3 Aircross, Dinç Plaza'nın Eurorepar tabelalı girişinde"], [c31, "Ön ızgara ve Citroën logosu"], [c32, "Sağ ön köşe: far, ızgara ve tampon"]),
     no: 1005, tarih: "5 Aralık 2026", seri: "C3 Aircross", paket: "1.2 MHEV Max", fiyat: 1685000, km: 9700, yakit: "Hibrit", vites: "Otomatik", kasa: "SUV", cekis: "Önden çekiş", renk: "Gri", garanti: "Var", takas: "Olur",
     hp: 145, cc: 1199, tork: 230, azami: 201, hizlanma: "8,9", tuketim: "5,4", olcu: "4395 x 1795 x 1660", bagaj: 460, agirlik: 1423, depo: 44, lastik: "215/60 R17", seviye: 3,
     boya: {}, tramer: "Hasar kaydı yok", aciklama: ["En üst donanım Max, hafif hibrit motorlu.", "Sıfır ayarında. Boyasız ve değişensiz."],
@@ -161,14 +158,14 @@ const araclar: Arac[] = [
   }),
   otomobil({
     slug: "2021-volkswagen-passat", marka: "Volkswagen", model: "Passat", yil: 2021, ozet: "1.5 TSI Business DSG", durum: "teslim-edildi", ay: "Kasım",
-    fotolar: fotolar([passat, "Koyu gri Volkswagen Passat, Dinç Plaza'nın Eurorepar tabelalı girişinde"], [passat1, "Ön ızgara ve Volkswagen logosu"], [passat2, "Sağ ön far"]),
+    fotolar: fotolar([passat, "Koyu gri Volkswagen Passat, Dinç Plaza'nın Eurorepar tabelalı girişinde"], [passat1, "Ön ızgara ve Volkswagen logosu"], [passat2, "Sağ ön köşe: far, ızgara ve tampon"]),
     no: 1011, tarih: "10 Kasım 2026", seri: "Passat", paket: "1.5 TSI Business DSG", fiyat: 2140000, km: 58700, yakit: "Benzin", vites: "Otomatik", kasa: "Sedan", cekis: "Önden çekiş", renk: "Koyu gri", garanti: "Yok", takas: "Olur",
     hp: 150, cc: 1498, tork: 250, azami: 220, hizlanma: "8,7", tuketim: "5,6", olcu: "4775 x 1832 x 1483", bagaj: 586, agirlik: 1415, depo: 66, lastik: "215/55 R17", seviye: 3,
     boya: { "Bagaj kapağı": "boyali", "Arka tampon": "boyali" }, tramer: "21.300 TL", aciklama: ["Uzun yolda sessiz, bakımlı Business donanım.", "Bagaj kapağı ve arka tampon boyalı. Değişen parça yok."],
   }),
   otomobil({
     slug: "2023-fiat-egea", marka: "Fiat", model: "Egea", yil: 2023, ozet: "1.3 Multijet Easy", durum: "teslim-edildi", ay: "Kasım",
-    fotolar: fotolar([egea, "Beyaz Fiat Egea, Dinç Plaza'nın Eurorepar tabelalı girişinde"], [egea1, "Ön ızgara ve Fiat yazısı"], [egea2, "Sağ ön far"]),
+    fotolar: fotolar([egea, "Beyaz Fiat Egea, Dinç Plaza'nın Eurorepar tabelalı girişinde"], [egea1, "Ön ızgara ve Fiat yazısı"], [egea2, "Sağ ön köşe: far, ızgara ve tampon"]),
     no: 1012, tarih: "6 Kasım 2026", seri: "Egea", paket: "1.3 Multijet Easy", fiyat: 1065000, km: 76800, yakit: "Dizel", vites: "Manuel", kasa: "Sedan", cekis: "Önden çekiş", renk: "Beyaz", garanti: "Yok", takas: "Olur",
     hp: 95, cc: 1248, tork: 200, azami: 180, hizlanma: "11,8", tuketim: "4,3", olcu: "4532 x 1792 x 1497", bagaj: 520, agirlik: 1265, depo: 45, lastik: "195/65 R15", seviye: 1,
     boya: { "Sol arka çamurluk": "lokal" }, tramer: "4.900 TL", aciklama: ["Az yakan dizel motor, uzun yol yapan için uygun.", "Sol arka çamurlukta lokal boya var, değişen parça yok."],
