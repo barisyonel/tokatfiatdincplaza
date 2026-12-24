@@ -6,7 +6,7 @@ import { Tabela } from "./Tabela";
 export type MenuBaglantisi = { ad: string; href: string };
 
 const IKINCI_EL: MenuBaglantisi[] = [
-  { ad: "Araçlar", href: "/ikinci-el#araclar" },
+  { ad: "2. el araçlar", href: "/ikinci-el#araclar" },
   { ad: "Araç isteği bırakın", href: "/ikinci-el#istek" },
   { ad: "Vitrin kontrolleri", href: "/ikinci-el#kontroller" },
   { ad: "Satış ve takas", href: "/ikinci-el#sat" },
@@ -14,13 +14,16 @@ const IKINCI_EL: MenuBaglantisi[] = [
 ];
 const SERVIS: MenuBaglantisi[] = [
   { ad: "Randevu isteyin", href: "/servis/randevu" },
+  { ad: "Eurorepar nedir?", href: "/servis/eurorepar" },
+  { ad: "Garanti", href: "/servis/garanti" },
   { ad: "Belirti rehberi", href: "/servis#belirti" },
   { ad: "Bakım günü", href: "/servis#bakim-gunu" },
-  { ad: "Garanti", href: "/servis#garanti" },
 ];
 
 const KURUMSAL: MenuBaglantisi[] = [
-  { ad: "Hakkımızda", href: "/hakkimizda" },
+  { ad: "Hakkımızda", href: "/kurumsal" },
+  { ad: "Blog", href: "/blog" },
+  { ad: "Yasal metinler", href: "/kurumsal#yasal" },
   { ad: "İletişim", href: "/iletisim" },
 ];
 
@@ -59,9 +62,9 @@ export const KapiMenu = ({ ref, dunya, hizmetler, markalar }: Props) => {
         </p>
       </section>
       <section className="km-kanat km-ikinciel" aria-labelledby="km-ikinciel">
-        <h2 id="km-ikinciel"><Link href="/ikinci-el">2. el araçlar</Link></h2>
+        <h2 id="km-ikinciel"><Link href="/ikinci-el">Dinç Plaza</Link></h2>
         <Liste baglantilar={IKINCI_EL} sinif="km-buyuk" />
-        <div><h3>Dinç Plaza</h3><Liste baglantilar={KURUMSAL} sinif="km-kucuk" /></div>
+        <div><h3>Kurumsal</h3><Liste baglantilar={KURUMSAL} sinif="km-kucuk" /></div>
         <p className="km-alt">
           <a href={isletme.instagram.ikinciEl} target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href={isletme.sahibinden} target="_blank" rel="noopener noreferrer">sahibinden mağazası</a>

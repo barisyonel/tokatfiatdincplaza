@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { whatsappLinki } from "@/data/isletme";
 import type { IslemGrubu } from "@/data/servis";
@@ -213,7 +214,7 @@ export const Randevu = ({ markalar, gruplar, ilkMarka = "", ilkGrup }: Props) =>
           <button type="submit" className="s-dugme">{["İşlem seçimine geçin", "Zaman seçimine geçin", "Özeti görün", "WhatsApp'ta aç"][adim]}</button>
           {adim > 0 && <button type="button" className="r-geri" onClick={() => git(adim - 1)}>Geri dönün</button>}
         </div>
-        <p className="saklanmaz">Yazdıklarınız bu sitede saklanmaz. Mesajı göndermeden önce WhatsApp&apos;ta görürsünüz.</p>
+        <p className="saklanmaz">Yazdıklarınız bu sitede saklanmaz. Mesajı göndermeden önce WhatsApp&apos;ta görürsünüz. <Link href="/kurumsal/kvkk-aydinlatma-metni">Aydınlatma metni</Link></p>
       </div>
     </form>
   );

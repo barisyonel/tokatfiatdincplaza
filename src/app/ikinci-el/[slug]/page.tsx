@@ -43,7 +43,7 @@ export default async function AracSayfasi({ params }: Props) {
   const mesaj = teslim
     ? `Merhaba, ${ad} (${deger("İlan no")}) benzeri bir araç arıyorum. Elinizde var mı?`
     : `Merhaba, ${ad} (${deger("İlan no")}) hâlâ satışta mı? Bilgi almak istiyorum.`;
-  const kirintilar = [{ ad: "Dinç Plaza", yol: "/" }, { ad: "2. el araçlar", yol: "/ikinci-el" }, { ad, yol: `/ikinci-el/${arac.slug}` }];
+  const kirintilar = [{ ad: "Ana sayfa", yol: "/" }, { ad: "Dinç Plaza", yol: "/ikinci-el" }, { ad, yol: `/ikinci-el/${arac.slug}` }];
   const menu = [
     { ad: "İlan bilgileri", href: "#ilan" }, { ad: "Açıklama", href: "#aciklama" },
     { ad: arac.boya ? "Boya ve hasar" : "Hasar", href: "#boya" },

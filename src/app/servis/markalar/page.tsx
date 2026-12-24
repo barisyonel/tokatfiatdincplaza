@@ -11,7 +11,7 @@ export const metadata = sayfaMeta(
   "Tokat'ta Fiat, Peugeot, Citroën, Opel, DS ve Chevrolet servisi. Markanızı seçin, modelinize özel bakım bilgisini görün.",
 );
 
-const kirintilar = [{ ad: "Dinç Plaza", yol: "/" }, { ad: "Servis", yol: "/servis" }, { ad: "Markalar", yol: "/servis/markalar" }];
+const kirintilar = [{ ad: "Ana sayfa", yol: "/" }, { ad: "Eurorepar servis", yol: "/servis" }, { ad: "Markalar", yol: "/servis/markalar" }];
 
 export default async function Markalar() {
   return (

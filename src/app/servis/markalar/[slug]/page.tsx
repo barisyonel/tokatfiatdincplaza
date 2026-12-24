@@ -23,9 +23,9 @@ const gorseller: Record<string, [StaticImageData, string]> = {
   fiat: [egea, "Dinç Plaza tabelasının önünde beyaz Fiat Egea Hatchback"],
   citroen: [c3, "Gri Citroën C3 Aircross'un önden görünüşü"],
   opel: [grandland, "Dinç Plaza'da açık mavi Opel Grandland"],
-  peugeot: [triger, "Eurorepar teknisyeni elinde triger kayışı tutuyor"],
-  ds: [kontrol, "Eurorepar teknisyeni arıza tespit cihazına bakıyor"],
-  chevrolet: [mekanik, "Eurorepar teknisyeni lift altında alt takımı kontrol ediyor"],
+  peugeot: [triger, "Motorda triger kayışı ve gergisi ayarlanıyor"],
+  ds: [kontrol, "Arıza tespit cihazıyla araç kontrolü"],
+  chevrolet: [mekanik, "Motor üzerinde mekanik onarım"],
 };
 
 export const generateStaticParams = async () => (await tumMarkalar()).map(({ slug }) => ({ slug }));
@@ -42,7 +42,7 @@ export default async function MarkaSayfasi({ params }: Props) {
 
   const yol = `/servis/markalar/${m.slug}`;
   const kirintilar = [
-    { ad: "Dinç Plaza", yol: "/" }, { ad: "Servis", yol: "/servis" },
+    { ad: "Ana sayfa", yol: "/" }, { ad: "Eurorepar servis", yol: "/servis" },
     { ad: "Markalar", yol: "/servis/markalar" }, { ad: m.ad, yol },
   ];
   const [gorsel, alt] = gorseller[m.slug] ?? [kontrol, ""];
@@ -60,7 +60,7 @@ export default async function MarkaSayfasi({ params }: Props) {
             <a className="s-telefon" href={isletme.sabitTelefon.link}>{isletme.sabitTelefon.yazi}</a>
           </div>
         </div>
-        <Image src={gorsel} alt={alt} preload sizes="(max-width: 900px) 90vw, 420px" />
+        <Image src={gorsel} alt={alt} preload quality={90} placeholder="blur" sizes="(max-width: 900px) 100vw, 36vw" />
       </section>
 
       <section className="s-bolum marka-modeller" aria-labelledby="model-baslik">
@@ -91,6 +91,7 @@ export default async function MarkaSayfasi({ params }: Props) {
         <h2 id="islem-baslik">{m.ad} bakımına nasıl bakıyoruz?</h2>
         <div>
           {m.anlatim.map((p) => <p key={p}>{p}</p>)}
+          <p>Takılan parça ve yapılan işçilik 2 yıl Eurorepar garantisindedir. <Link href="/servis/garanti">Garantili {m.ad} bakımı nasıl yapılır?</Link></p>
           <h3>{m.ad} için yapılan işler</h3>
           <ul>{hizmetler.map((h) => <li key={h.slug}><Link href={`/servis/${h.slug}`}>{h.ad}</Link></li>)}</ul>
         </div>

@@ -37,7 +37,7 @@ export const Galeri = ({ fotolar, ad, slug }: { fotolar: Foto[]; ad: string; slu
         {fotolar.map((f, i) => (
           <li key={f.aciklama}>
             <button type="button" onClick={() => setSira(i)} aria-label={`${i + 1}. fotoğraf: ${f.aciklama}`} aria-pressed={i === sira}>
-              <Image src={f.gorsel} alt="" placeholder="blur" sizes="180px" />
+              <Image src={f.gorsel} alt="" quality={90} placeholder="blur" sizes="(max-width: 900px) 33vw, 22vw" />
             </button>
           </li>
         ))}

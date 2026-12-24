@@ -12,7 +12,7 @@ export const metadata = sayfaMeta(
   "Dinç Plaza Tokat iletişim bilgileri: servis randevusu ve ikinci el araçlar için telefon, WhatsApp, Çeçenistan Caddesi'ndeki adresimiz ve yol tarifi.",
 );
 
-const kirintilar = [{ ad: "Dinç Plaza", yol: "/" }, { ad: "İletişim", yol: "/iletisim" }];
+const kirintilar = [{ ad: "Ana sayfa", yol: "/" }, { ad: "İletişim", yol: "/iletisim" }];
 
 export default function Iletisim() {
   return (

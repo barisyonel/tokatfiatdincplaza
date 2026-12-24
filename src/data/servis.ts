@@ -48,7 +48,7 @@ const hizmetler: Hizmet[] = [
       { ad: "Buji değişimi", not: "Benzinli araçlarda ateşleme ve yakıt tüketimi için" },
     ],
     gorsel: bakim,
-    gorselAciklamasi: "Teknisyen motor yağı çubuğunu kontrol ediyor",
+    gorselAciklamasi: "Usta motor yağı çubuğunu temiz bezle kontrol ediyor",
     anlatim: [
       "Her aracın bakım kitapçığında hangi kilometrede ne yapılacağı yazar. Bakımı bu takvime göre yapıyoruz: motor yağı ve gereken filtreler her seferinde değişir, buji veya yakıt filtresi gibi parçalar sırası geldiğinde eklenir.",
       "İşlem sırasında başka bir ihtiyaç görürsek size söyleriz. Garantisi süren araçlarda üreticinin bakım standartları izlenir.",
@@ -77,7 +77,7 @@ const hizmetler: Hizmet[] = [
       { ad: "Marş kontrolü", not: "Sorun aküde değilse sıradaki adım" },
     ],
     gorsel: aku,
-    gorselAciklamasi: "Teknisyen araca yeni akü yerleştiriyor",
+    gorselAciklamasi: "Usta motor bölmesine yeni akü yerleştiriyor",
     anlatim: [
       "Marş motoru, farlar, silecekler ve klima aküden beslenir. Akü yolda alternatörle şarj olur ama her pil gibi zamanla zayıflar.",
       "Sorun aküde de olabilir, onu dolduran alternatörde de. Değiştirmeden önce hangisi olduğuna bakmak gerekir.",
@@ -106,7 +106,7 @@ const hizmetler: Hizmet[] = [
       { ad: "El freni ayarı", not: "Yokuşta tutmuyorsa veya çok yukarı kalkıyorsa" },
     ],
     gorsel: fren,
-    gorselAciklamasi: "Teknisyen fren diskini inceliyor",
+    gorselAciklamasi: "Usta fren kaliperine yeni balata takıyor",
     anlatim: [
       "Her frenlemede balata diske sürtünür, ikisi de ısınır ve incelir. Belirlenen kalınlığın altına düşen parça değişmelidir.",
       "Balatayı, diski ve hidrolik seviyesini birlikte kontrol ediyoruz. Balatayı zamanında değiştirmek diskin ömrünü de uzatır.",
@@ -132,7 +132,7 @@ const hizmetler: Hizmet[] = [
       { ad: "İkinci el araç kontrolü", not: "Aldığınız aracın bakım ihtiyacı çıkarılır" },
     ],
     gorsel: kontrol,
-    gorselAciklamasi: "Teknisyen arıza tespit cihazının ekranına bakıyor",
+    gorselAciklamasi: "Usta araca bağladığı arıza tespit cihazına bakıyor",
     anlatim: [
       "Silecekten egzoz hattına 20 noktaya bakılır. Muayene öncesinde, uzun yoldan önce veya araç almadan evvel durumu görmenin kolay yoludur.",
       "Bu bir göz kontrolüdür, resmi muayenenin yerini tutmaz. Parça sökülmeden görülemeyen arızalar için ayrıca tespit gerekir.",
@@ -161,7 +161,7 @@ const hizmetler: Hizmet[] = [
       { ad: "Zincir sesi kontrolü", not: "Zincirli motorda soğuk çalıştırma şıkırtısı için" },
     ],
     gorsel: triger,
-    gorselAciklamasi: "Teknisyen elinde triger kayışı tutuyor",
+    gorselAciklamasi: "Motorda triger kayışı ve gergisi ayarlanıyor",
     anlatim: [
       "Triger kayışı pistonlarla sübapları aynı ritimde tutar. Koparsa motor ağır hasar görür.",
       "Yıprandığı dışarıdan anlaşılmaz, bu yüzden tek ölçü üreticinin verdiği yıl ve kilometredir. Değişim sırasında su pompası gibi parçaların da yenilenmesi gerekebilir.",
@@ -187,7 +187,7 @@ const hizmetler: Hizmet[] = [
       { ad: "Yağ eksiltme kontrolü", not: "İki bakım arasında ekleme gerekiyorsa" },
     ],
     gorsel: yag,
-    gorselAciklamasi: "Teknisyen motorun başında yağ seviyesine bakıyor",
+    gorselAciklamasi: "Usta huniyle motora yeni yağ dolduruyor",
     anlatim: [
       "Motor yağı hareketli parçaların sürtünmesini azaltır, motoru soğutur ve kiri filtreye taşır. Zamanla bu özelliğini kaybeder.",
       "Eski filtre yeni yağı çabuk kirlettiği için ikisini birlikte değiştiriyoruz.",
@@ -216,7 +216,7 @@ const hizmetler: Hizmet[] = [
       { ad: "Silecek suyu sistemi", not: "Fıskiye tıkanıklığı ve pompa kontrolü" },
     ],
     gorsel: far,
-    gorselAciklamasi: "Teknisyen ön cam sileceğini değiştiriyor",
+    gorselAciklamasi: "Lacivert aracın yanan LED farı, arkada sileceği değiştiren usta",
     anlatim: [
       "Yolda hem görmeniz hem görünmeniz gerekir. Farları, stopları, sinyalleri ve sis lambalarını kontrol ediyor, yanmayanı değiştiriyoruz.",
       "Far ayarı ve ampuller muayenede de bakılan maddelerdir.",
@@ -242,7 +242,7 @@ const hizmetler: Hizmet[] = [
       { ad: "Kompresör kontrolü", not: "Klima hiç soğutmuyorsa" },
     ],
     gorsel: klima,
-    gorselAciklamasi: "Teknisyen klima gaz dolum hortumlarını bağlıyor",
+    gorselAciklamasi: "Usta klima gaz dolum hortumlarını bağlıyor",
     anlatim: [
       "Klima, kapalı devrede dolaşan gazla çalışır. Kompresör, yoğuşturucu, evaporatör ve filtre düzenli kontrol ister.",
       "Kışın da işe yarar: camdaki buğuyu alır. Filtresi toz ve poleni dışarıda tutar.",
@@ -268,7 +268,7 @@ const hizmetler: Hizmet[] = [
       { ad: "Yay kontrolü", not: "Araç bir yana yatıyorsa kırık yay aranır" },
     ],
     gorsel: suspansiyon,
-    gorselAciklamasi: "Teknisyen amortisör ve yayı el feneriyle inceliyor",
+    gorselAciklamasi: "Usta amortisör ve yayı ışıkla inceliyor",
     anlatim: [
       "Süspansiyonun iki ana parçası amortisör ve yaydır. Yay hasar almadıkça değişmez, amortisör ise sürekli çalıştığı için aşınır.",
       "Aşınmış amortisör yol tutuşu azaltır ve lastiği erken bitirir.",
@@ -294,7 +294,7 @@ const hizmetler: Hizmet[] = [
       { ad: "Düzensiz aşınma kontrolü", not: "Nedeni süspansiyonda veya basınçta aranır" },
     ],
     gorsel: lastik,
-    gorselAciklamasi: "Teknisyen havalı tabancayla bijon söküyor",
+    gorselAciklamasi: "Usta tork anahtarıyla bijon sıkıyor",
     anlatim: [
       "Aracın yola değen tek yeri lastiktir. Diş derinliği ve basınç fren mesafesini, yol tutuşu ve konforu belirler.",
       "Lastiklerinizin diş derinliğine, basıncına ve yanaklarına bakıp değişim gerekiyorsa seçenekleri anlatırız.",
@@ -320,7 +320,7 @@ const hizmetler: Hizmet[] = [
       { ad: "Oksijen sensörü kontrolü", not: "Yakıt karışımını bu sensör bildirir" },
     ],
     gorsel: egzoz,
-    gorselAciklamasi: "Eurorepar teknisyeni serviste bir aracın önünde",
+    gorselAciklamasi: "Usta lift altında egzoz kelepçesini sıkıyor",
     anlatim: [
       "Egzoz ısıya, neme ve asidik gaza dayanmak zorundadır; içeriden aşınır, alttan paslanır. Titreşim bağlantılarını gevşetebilir.",
       "Hattı, askıları, katalizörü ve oksijen sensörünü kontrol ediyoruz. Hasarlı egzoz emisyonu yükseltir ve muayenede sorun çıkarır.",
@@ -346,7 +346,7 @@ const hizmetler: Hizmet[] = [
       { ad: "Şanzıman onarımı", not: "Vites zor geçiyor veya ses geliyorsa" },
     ],
     gorsel: mekanik,
-    gorselAciklamasi: "Teknisyen lift altında aks ve salıncağı kontrol ediyor",
+    gorselAciklamasi: "Usta tezgâhtaki motorun üst kapağında çalışıyor",
     anlatim: [
       "Önce arıza tespit cihazıyla sorunun kaynağına bakılır, sonra onarım yapılır.",
       "Debriyaj, şanzıman, su pompası, soğutma, alternatör, buji ve elektronik sistemler en sık yapılan işlerdir.",

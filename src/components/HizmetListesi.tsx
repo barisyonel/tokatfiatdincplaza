@@ -15,7 +15,7 @@ export const HizmetListesi = ({ hizmetler }: { hizmetler: HizmetSatiri[] }) => {
         {hizmetler.map((h, i) => (
           <li key={h.slug}>
             <Link href={`/servis/${h.slug}`} className={i === acik ? "acik" : undefined} onMouseEnter={() => setAcik(i)} onFocus={() => setAcik(i)}>
-              <Image className="hl-kucuk" src={h.gorsel} alt="" sizes="88px" />
+              <Image className="hl-kucuk" src={h.gorsel} alt="" quality={90} sizes="88px" />
               <strong>{h.ad}</strong>
               <span>{h.kisa}</span>
             </Link>
@@ -24,7 +24,7 @@ export const HizmetListesi = ({ hizmetler }: { hizmetler: HizmetSatiri[] }) => {
       </ul>
       <div className="hl-sahne" aria-hidden="true">
         <div className="hl-serit" style={{ transform: `translateY(${(-100 * acik) / hizmetler.length}%)` }}>
-          {hizmetler.map((h) => <Image key={h.slug} src={h.gorsel} alt="" sizes="320px" />)}
+          {hizmetler.map((h) => <Image key={h.slug} src={h.gorsel} alt="" quality={90} sizes="(max-width: 900px) 1px, 35vw" />)}
         </div>
       </div>
     </div>

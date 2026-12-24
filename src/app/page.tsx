@@ -13,16 +13,16 @@ import { isletme } from "@/data/isletme";
 import { tumMarkalar } from "@/data/markalar";
 import { galeriSemasi, sayfaMeta, servisSemasi, siteAdresi } from "@/data/seo";
 import { tumHizmetler } from "@/data/servis";
-import servis from "@/images/eurorepar-servis.jpg";
+import giris from "@/images/giris-servis.jpg";
 import grandland from "@/images/opel-grandland.jpg";
 
 export const metadata = {
   ...sayfaMeta(
     "/",
-    "Tokat Oto Servis ve 2. El Araç | Dinç Plaza",
+    "Tokat Eurorepar Oto Servis ve 2. El Araç | Dinç Plaza",
     "Tokat Dinç Plaza: her markaya bakım ve onarım yapan Eurorepar oto servis ile ikinci el araç showroom'u aynı adreste. Servis randevusu alın.",
   ),
-  title: { absolute: "Tokat Oto Servis ve 2. El Araç | Dinç Plaza" },
+  title: { absolute: "Tokat Eurorepar Oto Servis ve 2. El Araç | Dinç Plaza" },
 };
 
 /** Hepsi aynı duvarın önünde çekildiği için yan yana düzgün duran üç araç */
@@ -34,25 +34,19 @@ export default async function Giris() {
   return (
     <main id="icerik" className="ana">
       <Sema veri={[servisSemasi, galeriSemasi, { "@type": "WebSite", name: isletme.ad, url: siteAdresi, inLanguage: "tr" }]} />
-      <div className="ag-yazi">
-        <h1>Tokat&apos;ta oto servis ve 2.&nbsp;el araç aynı çatı altında</h1>
-        <div>
-          <p>Fabrika garantiniz bozulmadan bakım ve onarım. Showroom&apos;da yerinde inceleyebileceğiniz ikinci el araçlar.</p>
-          <div className="dugmeler">
-            <Link className="s-dugme" href="/servis/randevu">Randevu isteyin</Link>
-            <Link className="s-dugme s-dugme-cizgi" href="/ikinci-el#araclar">Araçları görün</Link>
+      <div className="ag">
+        {/* Yapay görsel: işletmenin atölyesi veya çalışanı diye sunulmaz */}
+        <Image src={giris} alt="" preload quality={90} sizes="100vw" />
+        <div className="ag-yazi">
+          <h1>Tokat&apos;ta Eurorepar servis ve 2.&nbsp;el araç aynı çatı altında</h1>
+          <div>
+            <p>Eurorepar Car Service&apos;te her markaya 2 yıl garantili bakım ve onarım. Showroom&apos;da yerinde inceleyebileceğiniz ikinci el araçlar.</p>
+            <div className="dugmeler">
+              <Link className="s-dugme" href="/servis/randevu">Randevu isteyin</Link>
+              <Link className="s-dugme s-dugme-cizgi" href="/ikinci-el#araclar">Araçları görün</Link>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="ag-foto">
-        <Link href="/servis">
-          <Image src={servis} alt="" fill preload quality={90} sizes="(max-width: 640px) 100vw, 60vw" />
-          <span><strong>Eurorepar servis</strong></span>
-        </Link>
-        <Link href="/ikinci-el">
-          <Image src={grandland} alt="" fill preload sizes="(max-width: 640px) 100vw, 50vw" />
-          <span><strong>2. el araçlar</strong></span>
-        </Link>
       </div>
       <nav className="hizli" aria-label="Hızlı işlemler">
         <Link href="/servis/randevu">Servis randevusu</Link>
@@ -63,8 +57,8 @@ export default async function Giris() {
 
       <section className="servis ana-servis" aria-labelledby="ana-servis">
         <div className="s-bas">
-          <h2 id="ana-servis">Tokat&apos;ta her markaya oto servis</h2>
-          <p>Periyodik bakımdan triger değişimine, frenden klimaya. TSE 12047 belgeli Eurorepar servisinde fabrika garantiniz bozulmaz.</p>
+          <h2 id="ana-servis">Eurorepar&apos;da her markaya bakım</h2>
+          <p>Periyodik bakımdan triger değişimine, frenden klimaya. TSE 12047 belgeli servisimizde parça ve işçilik 2 yıl garantili.</p>
           <div className="dugmeler">
             <Link className="s-dugme" href="/servis/randevu">Servis randevusu isteyin</Link>
             <Link className="s-telefon" href="/servis">12 hizmetin hepsini görün</Link>
@@ -96,7 +90,7 @@ export default async function Giris() {
       <section className="ana-ikinciel" aria-labelledby="ana-ikinciel">
         <div className="vitrin-bas">
           <h2 id="ana-ikinciel">Showroom&apos;dan son çıkanlar</h2>
-          <Link className="s-dugme s-dugme-cizgi" href="/ikinci-el">2. el bölümüne girin</Link>
+          <Link className="s-dugme s-dugme-cizgi" href="/ikinci-el">Dinç Plaza araçlarını görün</Link>
         </div>
         <TeslimatDuvari teslimatlar={teslimatlar.filter((t) => ANA_ARACLAR.includes(t.slug))} />
       </section>

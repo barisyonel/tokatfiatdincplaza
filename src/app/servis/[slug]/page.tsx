@@ -26,7 +26,7 @@ export default async function HizmetSayfasi({ params }: Props) {
   if (!h) notFound();
 
   const yol = `/servis/${h.slug}`;
-  const kirintilar = [{ ad: "Dinç Plaza", yol: "/" }, { ad: "Servis", yol: "/servis" }, { ad: h.ad, yol }];
+  const kirintilar = [{ ad: "Ana sayfa", yol: "/" }, { ad: "Eurorepar servis", yol: "/servis" }, { ad: h.ad, yol }];
   const markaNotlari = markalar.flatMap((m) => m.notlar.filter((n) => n.hizmet === h.slug).map((n) => ({ ...n, marka: m })));
 
   return (
@@ -42,7 +42,7 @@ export default async function HizmetSayfasi({ params }: Props) {
             <a className="s-telefon" href={isletme.sabitTelefon.link}>{isletme.sabitTelefon.yazi}</a>
           </div>
         </div>
-        <Image src={h.gorsel} alt={h.gorselAciklamasi} preload sizes="(max-width: 900px) 90vw, 420px" />
+        <Image src={h.gorsel} alt={h.gorselAciklamasi} preload quality={90} placeholder="blur" sizes="(max-width: 900px) 100vw, 36vw" />
       </section>
 
       <div className="h-govde">
@@ -59,6 +59,7 @@ export default async function HizmetSayfasi({ params }: Props) {
         <aside className="h-belirti">
           <h2>Şu durumlarda gelin</h2>
           <ul>{h.belirtiler.map((b) => <li key={b}>{b}</li>)}</ul>
+          <p className="h-guvence">Parça ve işçilik 2 yıl Eurorepar garantisinde. <Link href="/servis/garanti">Garantiyi okuyun</Link></p>
         </aside>
       </div>
 
