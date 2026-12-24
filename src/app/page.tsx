@@ -13,7 +13,7 @@ import { isletme } from "@/data/isletme";
 import { tumMarkalar } from "@/data/markalar";
 import { galeriSemasi, sayfaMeta, servisSemasi, siteAdresi } from "@/data/seo";
 import { tumHizmetler } from "@/data/servis";
-import fren from "@/images/fren-diski.jpg";
+import servis from "@/images/eurorepar-servis.jpg";
 import grandland from "@/images/opel-grandland.jpg";
 
 export const metadata = {
@@ -46,7 +46,7 @@ export default async function Giris() {
       </div>
       <div className="ag-foto">
         <Link href="/servis">
-          <Image src={fren} alt="" fill preload sizes="(max-width: 640px) 100vw, 60vw" />
+          <Image src={servis} alt="" fill preload quality={90} sizes="(max-width: 640px) 100vw, 60vw" />
           <span><strong>Eurorepar servis</strong></span>
         </Link>
         <Link href="/ikinci-el">

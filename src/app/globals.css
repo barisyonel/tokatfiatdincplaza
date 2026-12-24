@@ -113,7 +113,7 @@ html:has(.km[open]) { overflow: hidden; }
 .ag-foto { display: grid; grid-template-columns: 3fr 2fr; gap: 4px; height: clamp(340px, calc(100svh - 385px), 620px); }
 .ag-foto a { position: relative; overflow: hidden; text-decoration: none; }
 .ag-foto img { object-fit: cover; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-.ag-foto a:first-child img { object-position: 50% 58%; }
+.ag-foto a:first-child img { object-position: 64% 0; }
 .ag-foto a:last-child img { object-position: 46% 0; }
 .ag-foto span { position: absolute; left: 0; bottom: 0; padding: 12px 24px 8px var(--kenar); background: #fff; }
 .ag-foto a:last-child span { padding-left: 24px; }
