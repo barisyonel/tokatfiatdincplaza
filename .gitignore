@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Yalnızca bu bilgisayarda kalır
+.claude
+.impeccable
+.vercel
+docs
