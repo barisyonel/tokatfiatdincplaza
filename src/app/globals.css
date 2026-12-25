@@ -738,13 +738,9 @@ html:has(.km[open]) { overflow: hidden; }
 @media (max-width: 700px) {
   /* Yazı gizlenir ama düğmenin adı olarak ekran okuyucuda kalır */
   .cati-menu span, .km-kapat span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .km[open] { grid-template-columns: 1fr; }
-  .km-kanat + .km-kanat { padding-top: 32px; }
-  .km-servis.km-kanat { padding-bottom: 40px; }
 }
 @media (max-width: 900px) {
   .cati-telefon, .cati-cagri { display: none; }
-  .km-kanat { padding-top: calc(var(--cati-y) + 20px); }
   .ab-iletisim { grid-template-columns: 1fr; }
   .ab-harita { grid-template-columns: 1fr 1fr; }
   .ab-son { padding-bottom: calc(60px + 24px); }
@@ -802,10 +798,7 @@ html:has(.km[open]) { overflow: hidden; }
   .cati { gap: 8px; padding: 0 16px; }
   .cati-menu, .km-kapat { min-width: 44px; justify-content: center; margin-right: -8px; }
   .km-ust { padding: 0 16px; }
-  .km-ust .tabela { font-size: .84rem; font-stretch: 120%; }
-  .km-kucukler { grid-template-columns: 1fr; }
   .ab-hizmetler { grid-column: 1 / -1; }
-  .cati .tabela { font-size: .84rem; font-stretch: 120%; }
   .s-telefon { margin-left: 0; }
   .sozler { grid-template-columns: 1fr 1fr; }
   .plakalik { padding: 9px 14px 8px; }
@@ -845,8 +838,51 @@ html:has(.km[open]) { overflow: hidden; }
 }
 @media (max-width: 350px) {
   .cati { gap: 4px; padding: 0 12px; }
-  .cati .tabela { font-size: .74rem; }
 }
 @media (max-width: 600px) {
   .yol li a { grid-template-columns: 1fr; }
+}
+
+/* Mobil menü: üst bardaki dört başlık, dokununca açılan alt sayfalar, altta iletişim */
+.mm { display: none; }
+@media (max-width: 1080px) {
+  .km { background: #fff; color: var(--lacivert); }
+  .km[open] { display: flex; flex-direction: column; }
+  .km-kanat { display: none; }
+  .km-ust { position: sticky; inset: 0 0 auto; flex: none; background: #fff; border-bottom: 1px solid #e2e6ed; }
+  .mm { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 8px var(--kenar) calc(24px + env(safe-area-inset-bottom)); }
+  .mm details, .mm-tek { border-bottom: 1px solid #e2e6ed; }
+  .mm summary, .mm-tek { display: flex; align-items: center; justify-content: space-between; min-height: 64px; font-size: 1.375rem; line-height: 1.2; font-weight: 700; letter-spacing: -.015em; cursor: pointer; list-style: none; }
+  .mm summary::-webkit-details-marker { display: none; }
+  .mm summary svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .mm details[open] summary svg { transform: rotate(180deg); }
+  .mm-servis summary { color: var(--turuncu); }
+  .mm [data-secili] { text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px; }
+  .mm-alt { padding: 0 0 14px; }
+  .mm-alt a { display: flex; align-items: center; min-height: 46px; font-size: 1.0625rem; font-weight: 500; }
+  .mm-son { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mm-son .dugme { padding-inline: 8px; text-align: center; white-space: nowrap; }
+  .mm-son .dugme:hover { text-decoration: none; }
+  .mm-son > :first-child { grid-column: 1 / -1; }
+  .mm-randevu { background: var(--turuncu); color: #fff; }
+  .mm-randevu:hover { background: #bd3303; }
+  .mobil-cubuk { color: var(--lacivert); border-color: #e2e6ed; }
+  .mobil-cubuk a + a { border-color: #e2e6ed; }
+}
+@media (max-width: 600px) {
+  .mm { padding-inline: 16px; }
+  .cati .tabela, .km-ust .tabela { font-size: 1rem; font-stretch: 120%; }
+}
+@media (max-width: 350px) {
+  .cati .tabela, .km-ust .tabela { font-size: .86rem; }
+  .km-ust { padding: 0 12px; }
+}
+@media (max-width: 1080px) and (prefers-reduced-motion: no-preference) {
+  .km { opacity: 0; }
+  .km[open], .km[open] .km-ust { opacity: 1; transition-delay: 0s; }
+  .mm summary svg { transition: transform .2s; }
+  .mm details { interpolate-size: allow-keywords; }
+  .mm details::details-content { height: 0; overflow: clip; transition: height .25s ease, content-visibility .25s allow-discrete; }
+  .mm details[open]::details-content { height: auto; }
+  @starting-style { .km[open] { opacity: 0; } }
 }
